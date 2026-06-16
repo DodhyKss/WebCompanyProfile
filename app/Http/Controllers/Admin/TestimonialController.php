@@ -27,7 +27,10 @@ class TestimonialController extends Controller
         ]);
 
         if ($request->hasFile('avatar')) {
-            $validated['avatar'] = '/storage/' . $request->file('avatar')->store('uploads/testimonials', 'public');
+            $file = $request->file('avatar');
+            $filename = time() . '_' . $file->getClientOriginalName();
+            $file->move(public_path('uploads/testimonials'), $filename);
+            $validated['avatar'] = '/uploads/testimonials/' . $filename;
         }
 
         $validated['order'] = Testimonial::max('order') + 1;
@@ -51,7 +54,13 @@ class TestimonialController extends Controller
         ]);
 
         if ($request->hasFile('avatar')) {
-            $validated['avatar'] = '/storage/' . $request->file('avatar')->store('uploads/testimonials', 'public');
+            if ($testimonial->avatar && file_exists(public_path($testimonial->avatar))) {
+                @unlink(public_path($testimonial->avatar));
+            }
+            $file = $request->file('avatar');
+            $filename = time() . '_' . $file->getClientOriginalName();
+            $file->move(public_path('uploads/testimonials'), $filename);
+            $validated['avatar'] = '/uploads/testimonials/' . $filename;
         }
 
         $validated['is_active'] = $request->boolean('is_active', true);
@@ -62,6 +71,9 @@ class TestimonialController extends Controller
 
     public function destroy(Testimonial $testimonial)
     {
+        if ($testimonial->avatar && file_exists(public_path($testimonial->avatar))) {
+            @unlink(public_path($testimonial->avatar));
+        }
         $testimonial->delete();
         return back()->with('success', 'Testimonial deleted!');
     }

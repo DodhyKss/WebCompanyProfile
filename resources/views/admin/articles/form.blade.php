@@ -102,15 +102,55 @@
 @endsection
 
 @section('scripts')
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+<link href="https://cdn.jsdelivr.net/npm/summernote@0.8.18/dist/summernote-lite.min.css" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/summernote@0.8.18/dist/summernote-lite.min.js"></script>
+
+<style>
+    .note-editor.note-frame {
+        border-radius: 0.5rem;
+        border-color: #d1d5db;
+    }
+    .note-editor .note-toolbar {
+        background-color: #f9fafb;
+        border-bottom: 1px solid #d1d5db;
+        border-radius: 0.5rem 0.5rem 0 0;
+    }
+</style>
+
 <script>
     const checkbox = document.querySelector('input[name="is_published"]');
     const text = document.getElementById('status-text');
     
     function updateStatusText() {
-        text.textContent = checkbox.checked ? 'Published' : 'Draft';
+        if(text && checkbox) {
+            text.textContent = checkbox.checked ? 'Published' : 'Draft';
+        }
     }
     
-    checkbox.addEventListener('change', updateStatusText);
-    updateStatusText();
+    if(checkbox) {
+        checkbox.addEventListener('change', updateStatusText);
+        updateStatusText();
+    }
+
+    // Initialize Summernote
+    $(document).ready(function() {
+        $('#content').summernote({
+            placeholder: 'Tulis isi artikel di sini...',
+            tabsize: 2,
+            height: 400,
+            toolbar: [
+                ['style', ['style']],
+                ['font', ['bold', 'italic', 'underline', 'strikethrough', 'superscript', 'subscript', 'clear']],
+                ['fontname', ['fontname']],
+                ['fontsize', ['fontsize']],
+                ['color', ['color']],
+                ['para', ['ul', 'ol', 'paragraph', 'height']], // paragraph includes align
+                ['table', ['table']],
+                ['insert', ['link', 'picture', 'video', 'hr']],
+                ['view', ['fullscreen', 'codeview', 'help']]
+            ]
+        });
+    });
 </script>
 @endsection

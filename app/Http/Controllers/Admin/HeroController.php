@@ -27,7 +27,10 @@ class HeroController extends Controller
         ]);
 
         if ($request->hasFile('background_image')) {
-            $validated['background_image'] = '/storage/' . $request->file('background_image')->store('uploads/hero', 'public');
+            $file = $request->file('background_image');
+            $filename = time() . '_' . $file->getClientOriginalName();
+            $file->move(public_path('uploads/hero'), $filename);
+            $validated['background_image'] = '/uploads/hero/' . $filename;
         }
 
         $validated['order'] = HeroSlide::max('order') + 1;
@@ -37,7 +40,7 @@ class HeroController extends Controller
         return back()->with('success', 'Hero slide created!');
     }
 
-    public function update(Request $request, HeroSlide $heroSlide)
+    public function update(Request $request, HeroSlide $hero)
     {
         $validated = $request->validate([
             'title' => 'required|string|max:255',
@@ -50,18 +53,27 @@ class HeroController extends Controller
         ]);
 
         if ($request->hasFile('background_image')) {
-            $validated['background_image'] = '/storage/' . $request->file('background_image')->store('uploads/hero', 'public');
+            if ($hero->background_image && file_exists(public_path($hero->background_image))) {
+                @unlink(public_path($hero->background_image));
+            }
+            $file = $request->file('background_image');
+            $filename = time() . '_' . $file->getClientOriginalName();
+            $file->move(public_path('uploads/hero'), $filename);
+            $validated['background_image'] = '/uploads/hero/' . $filename;
         }
 
         $validated['is_active'] = $request->boolean('is_active', true);
-        $heroSlide->update($validated);
+        $hero->update($validated);
 
         return back()->with('success', 'Hero slide updated!');
     }
 
-    public function destroy(HeroSlide $heroSlide)
+    public function destroy(HeroSlide $hero)
     {
-        $heroSlide->delete();
+        if ($hero->background_image && file_exists(public_path($hero->background_image))) {
+            @unlink(public_path($hero->background_image));
+        }
+        $hero->delete();
         return back()->with('success', 'Hero slide deleted!');
     }
 }

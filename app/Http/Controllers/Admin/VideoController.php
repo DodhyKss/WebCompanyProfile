@@ -24,7 +24,10 @@ class VideoController extends Controller
         ]);
 
         if ($request->hasFile('thumbnail')) {
-            $validated['thumbnail'] = '/storage/' . $request->file('thumbnail')->store('uploads/videos', 'public');
+            $file = $request->file('thumbnail');
+            $filename = time() . '_' . $file->getClientOriginalName();
+            $file->move(public_path('uploads/videos'), $filename);
+            $validated['thumbnail'] = '/uploads/videos/' . $filename;
         }
 
         $validated['order'] = Video::max('order') + 1;
@@ -44,7 +47,13 @@ class VideoController extends Controller
         ]);
 
         if ($request->hasFile('thumbnail')) {
-            $validated['thumbnail'] = '/storage/' . $request->file('thumbnail')->store('uploads/videos', 'public');
+            if ($video->thumbnail && file_exists(public_path($video->thumbnail))) {
+                @unlink(public_path($video->thumbnail));
+            }
+            $file = $request->file('thumbnail');
+            $filename = time() . '_' . $file->getClientOriginalName();
+            $file->move(public_path('uploads/videos'), $filename);
+            $validated['thumbnail'] = '/uploads/videos/' . $filename;
         }
 
         $validated['is_active'] = $request->boolean('is_active', true);
@@ -55,6 +64,9 @@ class VideoController extends Controller
 
     public function destroy(Video $video)
     {
+        if ($video->thumbnail && file_exists(public_path($video->thumbnail))) {
+            @unlink(public_path($video->thumbnail));
+        }
         $video->delete();
         return back()->with('success', 'Video deleted!');
     }

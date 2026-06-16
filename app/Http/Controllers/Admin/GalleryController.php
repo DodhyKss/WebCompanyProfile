@@ -24,7 +24,10 @@ class GalleryController extends Controller
         ]);
 
         if ($request->hasFile('image')) {
-            $validated['image'] = '/storage/' . $request->file('image')->store('uploads/gallery', 'public');
+            $file = $request->file('image');
+            $filename = time() . '_' . $file->getClientOriginalName();
+            $file->move(public_path('uploads/gallery'), $filename);
+            $validated['image'] = '/uploads/gallery/' . $filename;
         }
 
         $validated['order'] = Gallery::max('order') + 1;
@@ -43,7 +46,13 @@ class GalleryController extends Controller
         ]);
 
         if ($request->hasFile('image')) {
-            $validated['image'] = '/storage/' . $request->file('image')->store('uploads/gallery', 'public');
+            if ($gallery->image && file_exists(public_path($gallery->image))) {
+                @unlink(public_path($gallery->image));
+            }
+            $file = $request->file('image');
+            $filename = time() . '_' . $file->getClientOriginalName();
+            $file->move(public_path('uploads/gallery'), $filename);
+            $validated['image'] = '/uploads/gallery/' . $filename;
         }
 
         $validated['is_active'] = $request->boolean('is_active', true);
@@ -54,6 +63,9 @@ class GalleryController extends Controller
 
     public function destroy(Gallery $gallery)
     {
+        if ($gallery->image && file_exists(public_path($gallery->image))) {
+            @unlink(public_path($gallery->image));
+        }
         $gallery->delete();
         return back()->with('success', 'Gallery image deleted!');
     }

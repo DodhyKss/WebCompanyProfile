@@ -26,7 +26,10 @@ class TeamController extends Controller
         ]);
 
         if ($request->hasFile('photo')) {
-            $validated['photo'] = '/storage/' . $request->file('photo')->store('uploads/team', 'public');
+            $file = $request->file('photo');
+            $filename = time() . '_' . $file->getClientOriginalName();
+            $file->move(public_path('uploads/team'), $filename);
+            $validated['photo'] = '/uploads/team/' . $filename;
         }
 
         $validated['order'] = TeamMember::max('order') + 1;
@@ -48,7 +51,13 @@ class TeamController extends Controller
         ]);
 
         if ($request->hasFile('photo')) {
-            $validated['photo'] = '/storage/' . $request->file('photo')->store('uploads/team', 'public');
+            if ($team->photo && file_exists(public_path($team->photo))) {
+                @unlink(public_path($team->photo));
+            }
+            $file = $request->file('photo');
+            $filename = time() . '_' . $file->getClientOriginalName();
+            $file->move(public_path('uploads/team'), $filename);
+            $validated['photo'] = '/uploads/team/' . $filename;
         }
 
         $validated['is_active'] = $request->boolean('is_active', true);
@@ -59,6 +68,9 @@ class TeamController extends Controller
 
     public function destroy(TeamMember $team)
     {
+        if ($team->photo && file_exists(public_path($team->photo))) {
+            @unlink(public_path($team->photo));
+        }
         $team->delete();
         return back()->with('success', 'Team member deleted!');
     }

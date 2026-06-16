@@ -26,7 +26,10 @@ class PortfolioController extends Controller
         ]);
 
         if ($request->hasFile('image')) {
-            $validated['image'] = '/storage/' . $request->file('image')->store('uploads/portfolio', 'public');
+            $file = $request->file('image');
+            $filename = time() . '_' . $file->getClientOriginalName();
+            $file->move(public_path('uploads/portfolio'), $filename);
+            $validated['image'] = '/uploads/portfolio/' . $filename;
         }
 
         $validated['order'] = PortfolioItem::max('order') + 1;
@@ -48,7 +51,13 @@ class PortfolioController extends Controller
         ]);
 
         if ($request->hasFile('image')) {
-            $validated['image'] = '/storage/' . $request->file('image')->store('uploads/portfolio', 'public');
+            if ($portfolio->image && file_exists(public_path($portfolio->image))) {
+                @unlink(public_path($portfolio->image));
+            }
+            $file = $request->file('image');
+            $filename = time() . '_' . $file->getClientOriginalName();
+            $file->move(public_path('uploads/portfolio'), $filename);
+            $validated['image'] = '/uploads/portfolio/' . $filename;
         }
 
         $validated['is_active'] = $request->boolean('is_active', true);
@@ -59,6 +68,9 @@ class PortfolioController extends Controller
 
     public function destroy(PortfolioItem $portfolio)
     {
+        if ($portfolio->image && file_exists(public_path($portfolio->image))) {
+            @unlink(public_path($portfolio->image));
+        }
         $portfolio->delete();
         return back()->with('success', 'Portfolio item deleted!');
     }

@@ -27,7 +27,14 @@ class AboutController extends Controller
         ]);
 
         if ($request->hasFile('image')) {
-            $validated['image'] = '/storage/' . $request->file('image')->store('uploads/about', 'public');
+            $about = AboutSection::first();
+            if ($about && $about->image && file_exists(public_path($about->image))) {
+                @unlink(public_path($about->image));
+            }
+            $file = $request->file('image');
+            $filename = time() . '_' . $file->getClientOriginalName();
+            $file->move(public_path('uploads/about'), $filename);
+            $validated['image'] = '/uploads/about/' . $filename;
         }
 
         $about = AboutSection::first();

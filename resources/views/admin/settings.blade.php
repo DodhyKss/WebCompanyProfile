@@ -7,7 +7,7 @@
     <form action="{{ route('admin.settings.update') }}" method="POST" enctype="multipart/form-data">
         @csrf
         
-        <div class="bg-white rounded-xl shadow-sm border border-gray-1-00 overflow-hidden mb-6">
+        <div class="bg-white rounded-xl shadow-sm overflow-hidden mb-6">
             <div class="px-6 py-4 border-b border-gray-100 bg-gray-50/50">
                 <h3 class="font-bold text-gray-800 flex items-center">
                     <i class="fas fa-building text-blue-500 mr-2"></i> General Information
@@ -28,8 +28,11 @@
                     <div>
                         <label for="site_logo" class="block text-sm font-medium text-gray-700 mb-2">Site Logo (Optional)</label>
                         <div class="flex items-center space-x-4">
-                            @if($logo = ($settings['appearance']->where('key', 'site_logo')->first()->value ?? null))
-                                <img src="{{ $logo }}" alt="Logo" class="h-10 object-contain bg-gray-100 p-1 rounded">
+                            @if($logo = ($settings['general']->where('key', 'site_logo')->first()->value ?? null))
+                                <div class="flex flex-col items-center">
+                                    <img src="{{ $logo }}" alt="Logo" class="h-10 object-contain bg-gray-100 p-1 rounded">
+                                    <label class="mt-1 text-xs text-red-600 cursor-pointer whitespace-nowrap"><input type="checkbox" name="delete_site_logo" value="1" class="mr-1 rounded border-gray-300 text-red-600 focus:ring-red-500"> Delete</label>
+                                </div>
                             @endif
                             <input type="file" name="site_logo" id="site_logo" accept="image/*" class="w-full text-sm text-gray-500 file:mr-4 file:py-2 file:px-4 file:rounded-lg file:border-0 file:text-sm file:font-semibold file:bg-blue-50 file:text-blue-700 hover:file:bg-blue-100">
                         </div>
@@ -44,6 +47,7 @@
                     @if($logo = $settings['general']->where('key', 'logo')->first()->value ?? null)
                         <div class="mb-3 p-4 bg-gray-100 rounded-lg inline-block">
                             <img src="{{ $logo }}" alt="Logo" class="h-12 object-contain">
+                            <label class="mt-2 flex items-center text-sm text-red-600 cursor-pointer"><input type="checkbox" name="delete_logo" value="1" class="mr-1.5 rounded border-gray-300 text-red-600 focus:ring-red-500"> Delete Logo</label>
                         </div>
                     @endif
                     <input type="file" name="logo" accept="image/*" class="w-full text-sm text-gray-500 file:mr-4 file:py-2 file:px-4 file:rounded-full file:border-0 file:text-sm file:font-semibold file:bg-blue-50 file:text-blue-700 hover:file:bg-blue-100">
@@ -52,8 +56,9 @@
                 <div>
                     <label class="block text-sm font-medium text-gray-700 mb-2">Favicon</label>
                     @if($favicon = $settings['general']->where('key', 'favicon')->first()->value ?? null)
-                        <div class="mb-3 p-2 bg-gray-100 rounded-lg inline-block">
+                        <div class="mb-3 p-4 bg-gray-100 rounded-lg inline-block">
                             <img src="{{ $favicon }}" alt="Favicon" class="h-8 w-8 object-contain">
+                            <label class="mt-2 flex items-center text-sm text-red-600 cursor-pointer"><input type="checkbox" name="delete_favicon" value="1" class="mr-1.5 rounded border-gray-300 text-red-600 focus:ring-red-500"> Delete Favicon</label>
                         </div>
                     @endif
                     <input type="file" name="favicon" accept="image/*" class="w-full text-sm text-gray-500 file:mr-4 file:py-2 file:px-4 file:rounded-full file:border-0 file:text-sm file:font-semibold file:bg-blue-50 file:text-blue-700 hover:file:bg-blue-100">
@@ -61,7 +66,7 @@
             </div>
         </div>
         
-        <div class="bg-white rounded-xl shadow-sm border border-gray-100 overflow-hidden mb-6">
+        <div class="bg-white rounded-xl shadow-sm overflow-hidden mb-6">
             <div class="px-6 py-4 border-b border-gray-100 bg-gray-50/50">
                 <h3 class="font-bold text-gray-800 flex items-center">
                     <i class="fas fa-palette text-blue-500 mr-2"></i> Appearance & Colors
@@ -155,7 +160,7 @@
             </div>
         </div>
         
-        <div class="bg-white rounded-xl shadow-sm border border-gray-100 overflow-hidden mb-6">
+        <div class="bg-white rounded-xl shadow-sm overflow-hidden mb-6">
             <div class="px-6 py-4 border-b border-gray-100 bg-gray-50/50">
                 <h3 class="font-bold text-gray-800 flex items-center">
                     <i class="fas fa-search text-blue-500 mr-2"></i> SEO & Meta
@@ -174,7 +179,7 @@
             </div>
         </div>
         
-        <div class="bg-white rounded-xl shadow-sm border border-gray-100 overflow-hidden mb-8">
+        <div class="bg-white rounded-xl shadow-sm overflow-hidden mb-8">
             <div class="px-6 py-4 border-b border-gray-100 bg-gray-50/50">
                 <h3 class="font-bold text-gray-800 flex items-center">
                     <i class="fas fa-bars text-blue-500 mr-2"></i> Navigation Call-to-Action

@@ -59,9 +59,9 @@
 
 <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
     @foreach($packages as $item)
-        <div class="bg-white rounded-xl shadow-sm border border-gray-100 overflow-hidden relative group">
+        <div class="bg-white rounded-xl shadow-sm border border-gray-100 overflow-hidden relative group flex flex-col">
             
-            <div class="h-48 relative overflow-hidden bg-gray-100">
+            <div class="h-48 relative overflow-hidden bg-gray-100 shrink-0">
                 @if($item->image)
                     <img src="{{ $item->image }}" alt="{{ $item->title }}" class="w-full h-full object-cover">
                 @else
@@ -77,7 +77,7 @@
                 @endif
             </div>
             
-            <div class="p-4 flex flex-col h-full">
+            <div class="p-4 flex flex-col flex-1">
                 <div class="flex-grow">
                     <h4 class="font-bold text-gray-900 mb-1">{{ $item->title }}</h4>
                     @if($item->price)
@@ -93,13 +93,13 @@
                         @endif
                     </div>
                     <div class="flex space-x-2">
-                        <button onclick="openEditModal({{ json_encode($item) }})" class="text-blue-500 hover:text-blue-700 p-1">
-                            <i class="fas fa-edit"></i>
+                        <button type="button" onclick="openEditModal({{ json_encode($item) }})" class="inline-flex items-center justify-center px-3 py-1.5 bg-blue-100 text-blue-700 hover:bg-blue-200 rounded-md text-sm font-medium transition-colors">
+                            <i class="fas fa-edit mr-1.5"></i> Edit
                         </button>
-                        <form action="{{ route('admin.packages.destroy', $item) }}" method="POST" onsubmit="return confirm('Delete this package?');" class="inline">
+                        <form action="{{ route('admin.packages.destroy', $item) }}" method="POST" onsubmit="return confirm('Delete this package?');" class="inline m-0">
                             @csrf @method('DELETE')
-                            <button type="submit" class="text-red-500 hover:text-red-700 p-1">
-                                <i class="fas fa-trash-alt"></i>
+                            <button type="submit" class="inline-flex items-center justify-center px-3 py-1.5 bg-red-100 text-red-700 hover:bg-red-200 rounded-md text-sm font-medium transition-colors">
+                                <i class="fas fa-trash-alt mr-1.5"></i> Delete
                             </button>
                         </form>
                     </div>
@@ -112,9 +112,9 @@
 <!-- Edit Modal -->
 <div id="editModal" class="fixed inset-0 z-50 hidden overflow-y-auto" aria-labelledby="modal-title" role="dialog" aria-modal="true">
     <div class="flex items-end justify-center min-h-screen pt-4 px-4 pb-20 text-center sm:block sm:p-0">
-        <div class="fixed inset-0 bg-gray-500 bg-opacity-75 transition-opacity" aria-hidden="true" onclick="closeEditModal()"></div>
+        <div class="fixed inset-0 transition-opacity" style="background-color: rgba(0, 0, 0, 0.5);" aria-hidden="true" onclick="closeEditModal()"></div>
         <span class="hidden sm:inline-block sm:align-middle sm:h-screen" aria-hidden="true">&#8203;</span>
-        <div class="inline-block align-bottom bg-white rounded-lg text-left overflow-hidden shadow-xl transform transition-all sm:my-8 sm:align-middle sm:max-w-xl sm:w-full">
+        <div class="relative z-10 inline-block align-bottom bg-white rounded-lg text-left overflow-hidden shadow-xl transform transition-all sm:my-8 sm:align-middle sm:max-w-xl sm:w-full">
             <form id="editForm" method="POST" enctype="multipart/form-data">
                 @csrf @method('PUT')
                 <div class="bg-white px-4 pt-5 pb-4 sm:p-6 sm:pb-4">
@@ -165,7 +165,7 @@
 @section('scripts')
 <script>
     function openEditModal(item) {
-        document.getElementById('editForm').action = `/admin/packages/${item.id}`;
+        document.getElementById('editForm').action = `{{ url('admin/packages') }}/${item.id}`;
         document.getElementById('edit_title').value = item.title;
         document.getElementById('edit_category').value = item.category || 'Wisata';
         document.getElementById('edit_description').value = item.description || '';

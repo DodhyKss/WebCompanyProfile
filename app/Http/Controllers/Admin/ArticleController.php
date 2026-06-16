@@ -10,7 +10,7 @@ class ArticleController extends Controller
 {
     public function index()
     {
-        $articles = Article::latest()->get();
+        $articles = Article::latest()->paginate(10);
         return view('admin.articles.index', compact('articles'));
     }
 
@@ -32,7 +32,10 @@ class ArticleController extends Controller
         ]);
 
         if ($request->hasFile('image')) {
-            $validated['image'] = '/storage/' . $request->file('image')->store('uploads/articles', 'public');
+            $file = $request->file('image');
+            $filename = time() . '_' . $file->getClientOriginalName();
+            $file->move(public_path('uploads/articles'), $filename);
+            $validated['image'] = '/uploads/articles/' . $filename;
         }
 
         $validated['is_published'] = $request->boolean('is_published', false);
@@ -63,7 +66,13 @@ class ArticleController extends Controller
         ]);
 
         if ($request->hasFile('image')) {
-            $validated['image'] = '/storage/' . $request->file('image')->store('uploads/articles', 'public');
+            if ($article->image && file_exists(public_path($article->image))) {
+                @unlink(public_path($article->image));
+            }
+            $file = $request->file('image');
+            $filename = time() . '_' . $file->getClientOriginalName();
+            $file->move(public_path('uploads/articles'), $filename);
+            $validated['image'] = '/uploads/articles/' . $filename;
         }
 
         $is_published = $request->boolean('is_published', false);
@@ -80,6 +89,9 @@ class ArticleController extends Controller
 
     public function destroy(Article $article)
     {
+        if ($article->image && file_exists(public_path($article->image))) {
+            @unlink(public_path($article->image));
+        }
         $article->delete();
         return back()->with('success', 'Article deleted!');
     }

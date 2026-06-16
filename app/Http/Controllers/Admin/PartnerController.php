@@ -27,7 +27,10 @@ class PartnerController extends Controller
         $data['is_active'] = $request->has('is_active');
 
         if ($request->hasFile('logo')) {
-            $data['logo'] = '/storage/' . $request->file('logo')->store('uploads/partners', 'public');
+            $file = $request->file('logo');
+            $filename = time() . '_' . $file->getClientOriginalName();
+            $file->move(public_path('uploads/partners'), $filename);
+            $data['logo'] = '/uploads/partners/' . $filename;
         }
 
         Partner::create($data);
@@ -46,10 +49,13 @@ class PartnerController extends Controller
         $data['is_active'] = $request->has('is_active');
 
         if ($request->hasFile('logo')) {
-            if ($partner->logo && strpos($partner->logo, '/storage/') === 0) {
-                Storage::disk('public')->delete(str_replace('/storage/', '', $partner->logo));
+            if ($partner->logo && file_exists(public_path($partner->logo))) {
+                @unlink(public_path($partner->logo));
             }
-            $data['logo'] = '/storage/' . $request->file('logo')->store('uploads/partners', 'public');
+            $file = $request->file('logo');
+            $filename = time() . '_' . $file->getClientOriginalName();
+            $file->move(public_path('uploads/partners'), $filename);
+            $data['logo'] = '/uploads/partners/' . $filename;
         }
 
         $partner->update($data);
@@ -58,8 +64,8 @@ class PartnerController extends Controller
 
     public function destroy(Partner $partner)
     {
-        if ($partner->logo && strpos($partner->logo, '/storage/') === 0) {
-            Storage::disk('public')->delete(str_replace('/storage/', '', $partner->logo));
+        if ($partner->logo && file_exists(public_path($partner->logo))) {
+            @unlink(public_path($partner->logo));
         }
         $partner->delete();
         return redirect()->route('admin.partners.index')->with('success', 'Partner deleted successfully.');

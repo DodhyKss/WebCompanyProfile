@@ -29,7 +29,10 @@ class PackageController extends Controller
         $data['is_active'] = $request->has('is_active');
 
         if ($request->hasFile('image')) {
-            $data['image'] = '/storage/' . $request->file('image')->store('uploads/packages', 'public');
+            $file = $request->file('image');
+            $filename = time() . '_' . $file->getClientOriginalName();
+            $file->move(public_path('uploads/packages'), $filename);
+            $data['image'] = '/uploads/packages/' . $filename;
         }
 
         Package::create($data);
@@ -50,10 +53,13 @@ class PackageController extends Controller
         $data['is_active'] = $request->has('is_active');
 
         if ($request->hasFile('image')) {
-            if ($package->image) {
-                Storage::disk('public')->delete(str_replace('/storage/', '', $package->image));
+            if ($package->image && file_exists(public_path($package->image))) {
+                @unlink(public_path($package->image));
             }
-            $data['image'] = '/storage/' . $request->file('image')->store('uploads/packages', 'public');
+            $file = $request->file('image');
+            $filename = time() . '_' . $file->getClientOriginalName();
+            $file->move(public_path('uploads/packages'), $filename);
+            $data['image'] = '/uploads/packages/' . $filename;
         }
 
         $package->update($data);
@@ -62,8 +68,8 @@ class PackageController extends Controller
 
     public function destroy(Package $package)
     {
-        if ($package->image) {
-            Storage::disk('public')->delete(str_replace('/storage/', '', $package->image));
+        if ($package->image && file_exists(public_path($package->image))) {
+            @unlink(public_path($package->image));
         }
         $package->delete();
         return redirect()->route('admin.packages.index')->with('success', 'Package item deleted successfully.');
