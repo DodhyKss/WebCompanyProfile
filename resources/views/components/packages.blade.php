@@ -3,22 +3,22 @@
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
 
             <div class="text-center max-w-3xl mx-auto mb-16" data-aos="fade-up">
-                <span class="text-primary font-bold tracking-wider uppercase text-sm mb-2 block">Our Packages</span>
-                <h2 class="text-3xl md:text-5xl font-bold text-gray-900 dark:text-white mb-6">Discover Your Next Adventure
+                <span class="text-primary font-bold tracking-wider uppercase text-sm mb-2 block">Solusi & Paket</span>
+                <h2 class="text-3xl md:text-5xl font-bold text-gray-900 dark:text-white mb-6">Open Source Gratis, Layanan
+                    & SaaS Sesuai Kebutuhan
                 </h2>
                 <p class="text-lg text-gray-600 dark:text-gray-400">
-                    Explore our carefully curated packages including Tours, Flights, Hotels, and Car Rentals tailored for
-                    your perfect trip.
+                    NusaMedika sepenuhnya open source dan gratis. Layanan implementasi, pengadaan server, AI, dan modul SaaS
+                    berlangganan tersedia untuk mendampingi rumah sakit di seluruh tahapan.
                 </p>
             </div>
 
             @php
-                $categories = ['Wisata', 'Pesawat', 'Hotels', 'Sewa Mobil'];
-                $activeCategory = request('category', 'Wisata');
-                // If the default active category has no items, pick the first one that does
-                if (!$packages->where('category', 'Wisata')->count()) {
-                    $firstCat = $packages->pluck('category')->first();
-                    $activeCategory = $firstCat ?? 'Wisata';
+                $categories = ['Open Source', 'Implementasi', 'SaaS', 'AI & Analitik', 'Enterprise'];
+                $activeCategory = request('category', $categories[0]);
+                if (!$packages->where('category', $activeCategory)->count()) {
+                    $firstCat = $packages->pluck('category')->unique()->first();
+                    $activeCategory = $firstCat ?? $categories[0];
                 }
             @endphp
 
@@ -79,7 +79,7 @@
 
                                     <a href="{{ route('home') }}#contact"
                                         class="inline-flex items-center justify-center w-full px-6 py-3 border-2 border-primary text-primary font-semibold rounded-xl hover:bg-primary hover:text-white transition-colors duration-300">
-                                        Book Now
+                                        Dapatkan Sekarang
                                         <i class="fas fa-arrow-right ml-2 transform group-hover:translate-x-1 transition-transform"></i>
                                     </a>
                                 </div>

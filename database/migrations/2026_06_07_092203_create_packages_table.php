@@ -14,7 +14,7 @@ return new class extends Migration
         Schema::create('packages', function (Blueprint $table) {
             $table->id();
             $table->string('title');
-            $table->enum('category', ['Wisata', 'Pesawat', 'Hotels', 'Sewa Mobil']);
+            $table->string('category');
             $table->string('price')->nullable();
             $table->text('description')->nullable();
             $table->string('image')->nullable();

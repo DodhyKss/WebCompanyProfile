@@ -2,9 +2,9 @@
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         
         <div class="text-center max-w-3xl mx-auto mb-16" data-aos="fade-up">
-            <h2 class="text-primary font-semibold tracking-wide uppercase text-sm mb-3">Travel Gallery</h2>
-            <h3 class="text-3xl md:text-4xl font-bold text-gray-900 dark:text-white">Captured Moments</h3>
-            <p class="mt-4 text-gray-600 dark:text-gray-300">A glimpse into the stunning destinations our travelers have explored.</p>
+            <h2 class="text-primary font-semibold tracking-wide uppercase text-sm mb-3">Galeri Kesehatan</h2>
+            <h3 class="text-3xl md:text-4xl font-bold text-gray-900 dark:text-white">Momen di Balik Layanan</h3>
+            <p class="mt-4 text-gray-600 dark:text-gray-300">Sekilas tentang inovasi, tim, dan teknologi yang kami kembangkan untuk masa depan kesehatan.</p>
         </div>
         
         <div class="columns-1 sm:columns-2 md:columns-3 lg:columns-4 gap-4 space-y-4">

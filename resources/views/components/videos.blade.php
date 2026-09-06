@@ -2,10 +2,9 @@
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
 
         <div class="text-center max-w-3xl mx-auto mb-16" data-aos="fade-up">
-            <h2 class="text-primary font-semibold tracking-wide uppercase text-sm mb-3">Video Tours</h2>
-            <h3 class="text-3xl md:text-4xl font-bold text-gray-900 dark:text-white">Experience The Journey</h3>
-            <p class="mt-4 text-gray-600 dark:text-gray-300">Watch our cinematic travel guides and get inspired for your
-                next adventure.</p>
+            <h2 class="text-primary font-semibold tracking-wide uppercase text-sm mb-3">Video Kesehatan</h2>
+            <h3 class="text-3xl md:text-4xl font-bold text-gray-900 dark:text-white">Kenali Solusi Kami Lebih Dekat</h3>
+            <p class="mt-4 text-gray-600 dark:text-gray-300">Saksikan bagaimana teknologi kami membantu masyarakat hidup lebih sehat.</p>
         </div>
 
         <div class="grid grid-cols-1 md:grid-cols-2 gap-8 lg:gap-12">
@@ -29,7 +28,7 @@
                             <h4 class="text-xl font-bold mb-2">{{ $video->title }}</h4>
                             <a href="{{ $video->youtube_url }}" target="_blank"
                                 class="text-sm text-primary hover:text-primary-dark transition-colors inline-flex items-center">
-                                Watch on YouTube <i class="fas fa-external-link-alt ml-2 text-xs"></i>
+                                Tonton di YouTube <i class="fas fa-external-link-alt ml-2 text-xs"></i>
                             </a>
                         </div>
                     </div>

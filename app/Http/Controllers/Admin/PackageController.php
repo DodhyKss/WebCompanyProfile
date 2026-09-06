@@ -19,7 +19,7 @@ class PackageController extends Controller
     {
         $request->validate([
             'title' => 'required|string|max:255',
-            'category' => 'required|in:Wisata,Pesawat,Hotels,Sewa Mobil',
+            'category' => 'required|in:Open Source,Implementasi,SaaS,AI & Analitik,Enterprise',
             'price' => 'nullable|string|max:255',
             'description' => 'nullable|string',
             'image' => 'nullable|image|max:2048',
@@ -43,7 +43,7 @@ class PackageController extends Controller
     {
         $request->validate([
             'title' => 'required|string|max:255',
-            'category' => 'required|in:Wisata,Pesawat,Hotels,Sewa Mobil',
+            'category' => 'required|in:Open Source,Implementasi,SaaS,AI & Analitik,Enterprise',
             'price' => 'nullable|string|max:255',
             'description' => 'nullable|string',
             'image' => 'nullable|image|max:2048',

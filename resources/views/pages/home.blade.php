@@ -17,6 +17,9 @@
         @include('components.services', ['services' => $services])
     @endif
 
+    {{-- NusaMedika RME CTA --}}
+    @include('components.rme-cta')
+
     {{-- Packages Section --}}
     @if(isset($packages) && $packages->count() > 0)
         @include('components.packages', ['packages' => $packages])

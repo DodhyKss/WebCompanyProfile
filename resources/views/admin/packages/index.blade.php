@@ -21,10 +21,11 @@
                 <div>
                     <label class="block text-sm font-medium text-gray-700 mb-1">Category *</label>
                     <select name="category" required class="w-full px-4 py-2 rounded-lg border border-gray-300 focus:ring-2 focus:ring-blue-600">
-                        <option value="Wisata">Wisata (Tour)</option>
-                        <option value="Pesawat">Pesawat (Flights)</option>
-                        <option value="Hotels">Hotels</option>
-                        <option value="Sewa Mobil">Sewa Mobil (Car Rental)</option>
+                        <option value="Open Source">Open Source</option>
+                        <option value="Implementasi">Implementasi</option>
+                        <option value="SaaS">SaaS</option>
+                        <option value="AI & Analitik">AI & Analitik</option>
+                        <option value="Enterprise">Enterprise</option>
                     </select>
                 </div>
                 
@@ -35,7 +36,7 @@
                 
                 <div>
                     <label class="block text-sm font-medium text-gray-700 mb-1">Price</label>
-                    <input type="text" name="price" placeholder="e.g. Rp 1.500.000 / pax" class="w-full px-4 py-2 rounded-lg border border-gray-300 focus:ring-2 focus:ring-blue-600">
+                    <input type="text" name="price" placeholder="e.g. Rp 99.000 / bulan" class="w-full px-4 py-2 rounded-lg border border-gray-300 focus:ring-2 focus:ring-blue-600">
                 </div>
                 
                 <div>
@@ -127,10 +128,11 @@
                         <div>
                             <label class="block text-sm font-medium text-gray-700 mb-1">Category *</label>
                             <select name="category" id="edit_category" required class="w-full px-4 py-2 rounded-lg border border-gray-300 focus:ring-2 focus:ring-blue-600">
-                                <option value="Wisata">Wisata (Tour)</option>
-                                <option value="Pesawat">Pesawat (Flights)</option>
-                                <option value="Hotels">Hotels</option>
-                                <option value="Sewa Mobil">Sewa Mobil (Car Rental)</option>
+                                <option value="Open Source">Open Source</option>
+                                <option value="Implementasi">Implementasi</option>
+                                <option value="SaaS">SaaS</option>
+                                <option value="AI & Analitik">AI & Analitik</option>
+                                <option value="Enterprise">Enterprise</option>
                             </select>
                         </div>
                         <div>
@@ -167,7 +169,7 @@
     function openEditModal(item) {
         document.getElementById('editForm').action = `{{ url('admin/packages') }}/${item.id}`;
         document.getElementById('edit_title').value = item.title;
-        document.getElementById('edit_category').value = item.category || 'Wisata';
+        document.getElementById('edit_category').value = item.category || 'Open Source';
         document.getElementById('edit_description').value = item.description || '';
         document.getElementById('edit_price').value = item.price || '';
         document.getElementById('edit_is_active').checked = item.is_active;

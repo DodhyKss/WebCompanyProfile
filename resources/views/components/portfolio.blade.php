@@ -3,9 +3,9 @@
         
         <div class="flex flex-col md:flex-row md:items-end justify-between mb-16 gap-8">
             <div class="max-w-2xl">
-                <h2 class="text-primary font-semibold tracking-wide uppercase text-sm mb-3">Our Work</h2>
-                <h3 class="text-3xl md:text-4xl font-bold text-gray-900 dark:text-white">Selected Portfolio</h3>
-                <p class="mt-4 text-xl text-gray-600 dark:text-gray-300">Explore some of our recent projects and see how we've helped our clients achieve their goals.</p>
+                <h2 class="text-primary font-semibold tracking-wide uppercase text-sm mb-3">Produk Kami</h2>
+                <h3 class="text-3xl md:text-4xl font-bold text-gray-900 dark:text-white">Solusi Teknologi Pilihan</h3>
+                <p class="mt-4 text-xl text-gray-600 dark:text-gray-300">Jelajahi produk dan proyek teknologi kesehatan yang telah membantu menjangkau lebih banyak pasien dan fasilitas kesehatan.</p>
             </div>
             
             <!-- Future enhancement: Category filter buttons could go here -->
@@ -49,7 +49,7 @@
                         
                         @if($item->url)
                             <a href="{{ $item->url }}" target="_blank" class="inline-flex items-center text-white bg-primary hover:bg-primary-dark w-fit px-4 py-2 rounded-lg text-sm font-medium transition-colors transform translate-y-4 group-hover:translate-y-0 delay-150">
-                                View Project <i class="fas fa-external-link-alt ml-2 text-xs"></i>
+                                Lihat Detail <i class="fas fa-external-link-alt ml-2 text-xs"></i>
                             </a>
                         @endif
                     </div>

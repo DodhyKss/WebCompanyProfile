@@ -3,6 +3,7 @@
 use Illuminate\Support\Facades\Route;
 
 use App\Http\Controllers\PageController;
+use App\Http\Controllers\DocsController;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\Admin\DashboardController;
 use App\Http\Controllers\Admin\SiteSettingController;
@@ -23,6 +24,10 @@ use App\Http\Controllers\Admin\ContactSubmissionController;
 Route::get('/', [PageController::class, 'home'])->name('home');
 Route::get('/article/{slug}', [PageController::class, 'articleDetail'])->name('article.detail');
 Route::post('/contact', [PageController::class, 'submitContact'])->name('contact.submit');
+
+// Documentation Routes
+Route::get('/docs', [DocsController::class, 'index'])->name('docs.index');
+Route::get('/docs/{page}', [DocsController::class, 'show'])->name('docs.show');
 
 // Auth Routes
 Route::get('/admin/login', [AuthController::class, 'showLogin'])->name('login');
