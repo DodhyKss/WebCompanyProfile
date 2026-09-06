@@ -26,6 +26,11 @@ class DatabaseSeeder extends Seeder
 {
     public function run(): void
     {
+        // 0. Reset konten agar idempotent (User admin & ContactSubmission dipertahankan)
+        foreach ([NavbarItem::class, HeroSlide::class, AboutSection::class, Service::class, PortfolioItem::class, TeamMember::class, Testimonial::class, Article::class, Gallery::class, Video::class, Package::class, Partner::class, SocialLink::class, FooterSection::class] as $model) {
+            $model::query()->delete();
+        }
+
         // 1. Admin User
         User::updateOrCreate(
             ['email' => 'admin@admin.com'],
