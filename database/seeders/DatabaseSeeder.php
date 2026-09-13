@@ -51,8 +51,8 @@ class DatabaseSeeder extends Seeder
             ['group' => 'appearance', 'key' => 'card_text_color', 'value' => '#1f2937'],
             ['group' => 'appearance', 'key' => 'footer_color', 'value' => '#042f2e'],
             ['group' => 'appearance', 'key' => 'footer_text_color', 'value' => '#f0fdfa'],
-            ['group' => 'appearance', 'key' => 'nav_cta_text', 'value' => 'Lihat Dokumentasi'],
-            ['group' => 'appearance', 'key' => 'nav_cta_url', 'value' => '/docs'],
+            ['group' => 'appearance', 'key' => 'nav_cta_text', 'value' => 'Coba Demo'],
+            ['group' => 'appearance', 'key' => 'nav_cta_url', 'value' => 'https://firebrick-dunlin-257182.hostingersite.com/'],
             ['group' => 'seo', 'key' => 'meta_title', 'value' => 'MediTech - Dokumentasi Aplikasi Kesehatan Open Source'],
             ['group' => 'seo', 'key' => 'meta_description', 'value' => 'MediTech menyediakan dokumentasi lengkap untuk aplikasi kesehatan open source termasuk SIMRS NusaMedika. Pelajari, gunakan, dan kontribusi.'],
         ];
@@ -77,8 +77,8 @@ class DatabaseSeeder extends Seeder
         HeroSlide::create([
             'title' => 'Dokumentasi Aplikasi Kesehatan Open Source',
             'subtitle' => 'Pelajari, gunakan, dan kontribusi aplikasi kesehatan open source yang kami kembangkan. Dokumentasi lengkap untuk implementasi di fasilitas kesehatan Anda.',
-            'button_text' => 'Lihat Dokumentasi',
-            'button_url' => '/docs',
+            'button_text' => 'Coba Demo',
+            'button_url' => 'https://firebrick-dunlin-257182.hostingersite.com/',
             'background_image' => 'https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?w=1920&q=80',
             'overlay_opacity' => 55,
             'is_active' => true,

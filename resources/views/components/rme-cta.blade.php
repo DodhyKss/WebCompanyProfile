@@ -17,7 +17,10 @@
                 </p>
 
                 <div class="flex flex-wrap gap-4 mb-8">
-                    <a href="{{ route('docs.index') }}" class="inline-flex items-center gap-2 bg-white text-teal-800 px-6 py-3 rounded-full font-bold shadow-lg hover:shadow-xl hover:-translate-y-0.5 transition-all duration-300">
+                    <a href="https://firebrick-dunlin-257182.hostingersite.com/" target="_blank" class="inline-flex items-center gap-2 bg-white text-teal-800 px-6 py-3 rounded-full font-bold shadow-lg hover:shadow-xl hover:-translate-y-0.5 transition-all duration-300">
+                        <i class="fas fa-play"></i> Coba Demo
+                    </a>
+                    <a href="{{ route('docs.index') }}" class="inline-flex items-center gap-2 bg-white/10 backdrop-blur border border-white/30 text-white px-6 py-3 rounded-full font-bold hover:bg-white/20 transition-colors duration-300">
                         <i class="fas fa-book-open"></i> Baca Dokumentasi
                     </a>
                     <a href="https://github.com/DodhyKss/NusaMedika" target="_blank" class="inline-flex items-center gap-2 bg-white/10 backdrop-blur border border-white/30 text-white px-6 py-3 rounded-full font-bold hover:bg-white/20 transition-colors duration-300">
