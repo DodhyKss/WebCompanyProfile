@@ -1,6 +1,6 @@
 <h1>Integrasi Server & PostgreSQL</h1>
 <p>
-    Kinerja NusaMedika sangat dipengaruhi oleh kualitas infrastruktur server RME/SIMRS dan database. Bagian ini menjelaskan praktik terbaik serta integrasi dengan layanan pengadaan server yang disediakan MediTech.
+    Kinerja NusaMedika sangat dipengaruhi oleh kualitas infrastruktur server dan database. Bagian ini menjelaskan praktik terbaik untuk menjalankan NusaMedika secara optimal.
 </p>
 
 <h2>PostgreSQL (Database Utama)</h2>
@@ -52,12 +52,12 @@
     NusaMedika dapat menerima data vital sign dari perangkat terhubung (oximeter, tensimeter, smartbed) melalui <strong>Gateway Medis</strong> pada server lokal — data otomatis masuk ke rekam medis tanpa input manual.
 </p>
 
-<h2>Layanan dari MediTech</h2>
+<h2>Rekomendasi Infrastruktur</h2>
 <table>
     <thead>
         <tr>
-            <th>Layanan</th>
-            <th>Deskripsi</th>
+            <th>Komponen</th>
+            <th>Rekomendasi</th>
         </tr>
     </thead>
     <tbody>
@@ -66,11 +66,11 @@
             <td>Asesmen beban kerja, rekomendasi spesifikasi & arsitektur server.</td>
         </tr>
         <tr>
-            <td>Pengadaan & Instalasi</td>
+            <td>Penyediaan & Instalasi</td>
             <td>Server fisik/virtualisasi, storage, backup, rack, server room.</td>
         </tr>
         <tr>
-            <td>Managed Server Service</td>
+            <td>Monitoring & Pemeliharaan</td>
             <td>Monitoring 24/7, patching, backup, dan laporan SLA.</td>
         </tr>
         <tr>
@@ -81,5 +81,5 @@
 </table>
 
 <blockquote>
-    Untuk penerapan NusaMedika yang optimal, pastikan infrastruktur server RME/SIMRS memenuhi standar di atas. MediTech menyediakan layanan pengadaan server end-to-end dari audit hingga maintenance.
+    Untuk penerapan NusaMedika yang optimal, pastikan infrastruktur server memenuhi standar di atas.
 </blockquote>

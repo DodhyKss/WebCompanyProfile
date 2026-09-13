@@ -6,15 +6,14 @@
 
             <div class="lg:col-span-3" data-aos="fade-right">
                 <span class="inline-flex items-center gap-2 bg-white/10 backdrop-blur text-white px-4 py-2 rounded-full text-sm font-semibold mb-6">
-                    <i class="fas fa-file-medical"></i> Rekam Medis Elektronik Open Source
+                    <i class="fas fa-file-medical"></i> Aplikasi Kesehatan Open Source
                 </span>
                 <h2 class="text-3xl md:text-5xl font-bold text-white mb-6 leading-tight">
-                    NusaMedika — RME <span class="text-emerald-300">Open Source</span> untuk SIMRS
+                    SIMRS NusaMedika — <span class="text-emerald-300">Open Source</span> untuk Rumah Sakit
                 </h2>
                 <p class="text-lg text-teal-50/90 mb-6 leading-relaxed">
-                    Dikembangkan dibawah pengembangan <strong class="text-white">MediTech</strong>. Gratis digunakan,
-                    bebas dikustomisasi, dan sesuai regulasi Kemenkes. Lengkapi dengan layanan pengadaan server yang andal,
-                    implementasi, maintenance SIMRS, dan modul AI dari MediTech.
+                    Rekam Medis Elektronik open source yang dikembangkan oleh <strong class="text-white">MediTech</strong>. Gratis digunakan,
+                    bebas dikustomisasi, dan sesuai regulasi Kemenkes. Dokumentasi lengkap tersedia untuk membantu implementasi di rumah sakit Anda.
                 </p>
 
                 <div class="flex flex-wrap gap-4 mb-8">
@@ -22,10 +21,10 @@
                         <i class="fas fa-book-open"></i> Baca Dokumentasi
                     </a>
                     <a href="https://github.com/DodhyKss/NusaMedika" target="_blank" class="inline-flex items-center gap-2 bg-white/10 backdrop-blur border border-white/30 text-white px-6 py-3 rounded-full font-bold hover:bg-white/20 transition-colors duration-300">
-                        <i class="fab fa-github"></i> Ambil Kode Sumber
+                        <i class="fab fa-github"></i> Lihat di GitHub
                     </a>
                     <a href="{{ route('home') }}#contact" class="inline-flex items-center gap-2 text-white font-bold hover:text-emerald-200 transition-colors px-2 py-3">
-                        Konsultasi Implementasi <i class="fas fa-arrow-right"></i>
+                        Hubungi Kami <i class="fas fa-arrow-right"></i>
                     </a>
                 </div>
 
@@ -34,7 +33,7 @@
                         $rmeStats = [
                             ['value' => 'Gratis', 'label' => 'Lisensi Open Source'],
                             ['value' => '15+', 'label' => 'Modul Lengkap'],
-                            ['value' => '25+', 'label' => 'RS Pakai Aktif'],
+                            ['value' => '50+', 'label' => 'RS Menggunakan'],
                             ['value' => '100%', 'label' => 'Data Milik RS'],
                         ];
                     @endphp
@@ -53,7 +52,7 @@
                         <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-primary to-secondary text-white flex items-center justify-center font-bold text-lg shadow-lg">N</div>
                         <div>
                             <div class="font-bold text-gray-900 text-lg">NusaMedika</div>
-                            <div class="text-xs text-gray-500">Open Source RME &bull; v1.0</div>
+                            <div class="text-xs text-gray-500">SIMRS Open Source &bull; v1.0</div>
                         </div>
                         <span class="ml-auto bg-green-100 text-green-700 text-xs font-bold px-3 py-1 rounded-full"><i class="fas fa-circle mr-1"></i>Open Source</span>
                     </div>

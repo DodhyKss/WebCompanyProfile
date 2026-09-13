@@ -3,9 +3,9 @@
         
         <div class="flex flex-col md:flex-row md:items-end justify-between mb-16 gap-8">
             <div class="max-w-2xl">
-                <h2 class="text-primary font-semibold tracking-wide uppercase text-sm mb-3">Produk Kami</h2>
-                <h3 class="text-3xl md:text-4xl font-bold text-gray-900 dark:text-white">Solusi Teknologi Pilihan</h3>
-                <p class="mt-4 text-xl text-gray-600 dark:text-gray-300">Jelajahi produk dan proyek teknologi kesehatan yang telah membantu menjangkau lebih banyak pasien dan fasilitas kesehatan.</p>
+                <h2 class="text-primary font-semibold tracking-wide uppercase text-sm mb-3">Aplikasi Kami</h2>
+                <h3 class="text-3xl md:text-4xl font-bold text-gray-900 dark:text-white">Proyek Open Source Kesehatan</h3>
+                <p class="mt-4 text-xl text-gray-600 dark:text-gray-300">Jelajahi aplikasi kesehatan open source yang kami kembangkan dan dokumentasikan.</p>
             </div>
             
             <!-- Future enhancement: Category filter buttons could go here -->

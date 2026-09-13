@@ -32,7 +32,7 @@
         <h1 class="text-3xl md:text-4xl font-bold text-gray-900 mt-3">{{ $activePage['title'] }}</h1>
         <div class="flex items-center gap-2 mt-3 text-sm text-gray-500">
             <span class="inline-flex items-center gap-1.5 bg-primary/10 text-primary px-3 py-1 rounded-full font-semibold">
-                <i class="fas fa-book-open text-xs"></i> NusaMedika RME
+                <i class="fas fa-book-open text-xs"></i> NusaMedika SIMRS
             </span>
             <span>{{ $activePage['section'] }}</span>
         </div>
@@ -67,7 +67,7 @@
 
                     <div class="bg-gradient-to-br from-primary to-secondary text-white rounded-2xl p-6 shadow-lg">
                         <h5 class="font-bold mb-2">Butuh bantuan?</h5>
-                        <p class="text-sm text-white/80 mb-4">Tim implementasi & maintenance SIMRS MediTech siap mendampingi implementasi NusaMedika.</p>
+                        <p class="text-sm text-white/80 mb-4">Tim MediTech dan komunitas open source siap membantu Anda memahami dan mengimplementasikan NusaMedika.</p>
                         <a href="{{ route('home') }}#contact" class="inline-flex items-center gap-2 bg-white text-primary text-sm font-semibold px-4 py-2 rounded-full hover:bg-gray-100 transition-colors">
                             <i class="fas fa-headset"></i> Konsultasi
                         </a>

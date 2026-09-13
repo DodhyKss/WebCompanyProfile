@@ -19,11 +19,11 @@
                 <div class="absolute -bottom-6 -right-6 glass p-6 rounded-2xl shadow-xl animate-bounce" style="animation-duration: 3s;">
                     <div class="flex items-center gap-4">
                         <div class="w-12 h-12 bg-primary text-white rounded-full flex items-center justify-center text-xl shadow-inner">
-                            <i class="fas fa-award"></i>
+                            <i class="fas fa-heart"></i>
                         </div>
                         <div>
-                            <p class="text-sm text-gray-500 dark:text-gray-400 font-medium">Trusted By</p>
-                            <p class="text-xl font-bold text-gray-900 dark:text-white">Top Companies</p>
+                            <p class="text-sm text-gray-500 dark:text-gray-400 font-medium">Didukung Oleh</p>
+                            <p class="text-xl font-bold text-gray-900 dark:text-white">Komunitas Open Source</p>
                         </div>
                     </div>
                 </div>

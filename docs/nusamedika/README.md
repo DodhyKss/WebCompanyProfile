@@ -64,12 +64,10 @@ Baca selengkapnya di [Dokumentasi Instalasi](INSTALLATION.md).
 
 - **Kode inti (Community Edition)**: open source (file `LICENSE` di repositori).
 - **Modul Enterprise / SaaS**: lisensi komersial dari MediTech.
-- Layanan berbayar tersedia: implementasi, migrasi data, maintenance SIMRS, pengadaan server, dan modul AI/SaaS.
 
 ## Membutuhkan Bantuan?
 
-Tim [MediTech](https://meditech.id) menyediakan layanan implementasi, pengadaan server RME/SIMRS,
-maintenance SIMRS, dan modul AI analisa data rumah sakit.
+Komunitas [MediTech](https://meditech.id) siap membantu implementasi dan penggunaan NusaMedika.
 
 - Email: halo@meditech.id
 - Telepon: +62 21 1234 5678

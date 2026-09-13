@@ -1,11 +1,10 @@
-<section id="services" class="py-24 bg-gray-50 dark:bg-gray-800/50 transition-colors duration-300">
+<section id="apps" class="py-24 bg-gray-50 dark:bg-gray-800/50 transition-colors duration-300">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
 
         <div class="text-center max-w-3xl mx-auto mb-16">
-            <h2 class="text-primary font-semibold tracking-wide uppercase text-sm mb-3">Our Services</h2>
-            <h3 class="text-3xl md:text-4xl font-bold text-gray-900 dark:text-white">What We Can Do For You</h3>
-            <p class="mt-4 text-xl text-gray-600 dark:text-gray-300">We provide a wide range of services to help your
-                business grow and succeed in the digital world.</p>
+            <h2 class="text-primary font-semibold tracking-wide uppercase text-sm mb-3">Aplikasi Kesehatan Open Source</h2>
+            <h3 class="text-3xl md:text-4xl font-bold text-gray-900 dark:text-white">Yang Kami Kembangkan</h3>
+            <p class="mt-4 text-xl text-gray-600 dark:text-gray-300">Aplikasi kesehatan open source dengan dokumentasi lengkap untuk mendukung digitalisasi fasilitas kesehatan Indonesia.</p>
         </div>
 
         <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">

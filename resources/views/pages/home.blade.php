@@ -12,20 +12,15 @@
         @include('components.about', ['about' => $about])
     @endif
 
-    {{-- Services Section --}}
+    {{-- Services / Aplikasi Kesehatan Open Source --}}
     @if($services->count() > 0)
         @include('components.services', ['services' => $services])
     @endif
 
-    {{-- NusaMedika RME CTA --}}
+    {{-- NusaMedika CTA --}}
     @include('components.rme-cta')
 
-    {{-- Packages Section --}}
-    @if(isset($packages) && $packages->count() > 0)
-        @include('components.packages', ['packages' => $packages])
-    @endif
-
-    {{-- Portfolio Section --}}
+    {{-- Portfolio / Aplikasi Kami --}}
     @if($portfolioItems->count() > 0)
         @include('components.portfolio', ['items' => $portfolioItems])
     @endif
@@ -33,16 +28,6 @@
     {{-- Team Section --}}
     @if($teamMembers->count() > 0)
         @include('components.team', ['members' => $teamMembers])
-    @endif
-
-    {{-- Gallery Section --}}
-    @if($galleries->count() > 0)
-        @include('components.gallery', ['galleries' => $galleries])
-    @endif
-
-    {{-- Videos Section --}}
-    @if(isset($videos) && $videos->count() > 0)
-        @include('components.videos', ['videos' => $videos])
     @endif
 
     {{-- Testimonials Section --}}
@@ -53,11 +38,6 @@
     {{-- Articles Section --}}
     @if($articles->count() > 0)
         @include('components.articles', ['articles' => $articles])
-    @endif
-
-    {{-- Partners Slider --}}
-    @if(isset($partners) && $partners->count() > 0)
-        @include('components.partners', ['partners' => $partners])
     @endif
 
     {{-- Contact Section --}}

@@ -24,7 +24,7 @@
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="text-center max-w-3xl mx-auto">
             <span class="inline-flex items-center gap-2 bg-white/70 backdrop-blur px-4 py-1.5 rounded-full text-primary font-semibold text-sm mb-5 shadow-sm">
-                <i class="fas fa-book-open"></i> Dokumentasi Open Source
+                <i class="fas fa-book-open"></i> Dokumentasi Aplikasi Kesehatan Open Source
             </span>
             <h1 class="text-4xl md:text-6xl font-bold text-gray-900 mb-6">Dokumentasi <span class="text-primary">NusaMedika</span></h1>
             <p class="text-xl text-gray-600 mb-2">
@@ -78,8 +78,8 @@
     <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
         <h3 class="text-2xl md:text-3xl font-bold text-gray-900 mb-4">NusaMedika sepenuhnya Open Source</h3>
         <p class="text-lg text-gray-600 mb-6">
-            Kode sumber tersedia gratis. Butuh bantuan implementasi, migrasi data, atau maintenance SIMRS?
-            Layanan support dan SaaS dari MediTech siap membantu.
+            Kode sumber tersedia gratis. Dokumentasi lengkap membantu Anda melakukan implementasi secara mandiri,
+            dan komunitas kami siap mendukung Anda.
         </p>
         <div class="flex flex-wrap justify-center gap-4">
             <a href="{{ route('home') }}#contact" class="inline-flex items-center gap-2 bg-primary text-white px-6 py-3 rounded-full font-semibold hover:bg-primary-dark transition-colors">

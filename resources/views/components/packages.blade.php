@@ -3,18 +3,18 @@
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
 
             <div class="text-center max-w-3xl mx-auto mb-16" data-aos="fade-up">
-                <span class="text-primary font-bold tracking-wider uppercase text-sm mb-2 block">Solusi & Paket</span>
-                <h2 class="text-3xl md:text-5xl font-bold text-gray-900 dark:text-white mb-6">Open Source Gratis, Layanan
-                    & SaaS Sesuai Kebutuhan
+                <span class="text-primary font-bold tracking-wider uppercase text-sm mb-2 block">Aplikasi & Paket</span>
+                <h2 class="text-3xl md:text-5xl font-bold text-gray-900 dark:text-white mb-6">Open Source, Dokumentasi
+                    & Komunitas
                 </h2>
                 <p class="text-lg text-gray-600 dark:text-gray-400">
-                    NusaMedika sepenuhnya open source dan gratis. Layanan implementasi, pengadaan server, AI, dan modul SaaS
-                    berlangganan tersedia untuk mendampingi rumah sakit di seluruh tahapan.
+                    Semua aplikasi kesehatan open source dari MediTech sepenuhnya gratis. Dokumentasi lengkap dan komunitas
+                    aktif tersedia untuk mendampingi implementasi di rumah sakit Anda.
                 </p>
             </div>
 
             @php
-                $categories = ['Open Source', 'Implementasi', 'SaaS', 'AI & Analitik', 'Enterprise'];
+                $categories = ['Open Source', 'Dokumentasi', 'Komunitas'];
                 $activeCategory = request('category', $categories[0]);
                 if (!$packages->where('category', $activeCategory)->count()) {
                     $firstCat = $packages->pluck('category')->unique()->first();
@@ -79,7 +79,7 @@
 
                                     <a href="{{ route('home') }}#contact"
                                         class="inline-flex items-center justify-center w-full px-6 py-3 border-2 border-primary text-primary font-semibold rounded-xl hover:bg-primary hover:text-white transition-colors duration-300">
-                                        Dapatkan Sekarang
+                                        Pelajari Lebih Lanjut
                                         <i class="fas fa-arrow-right ml-2 transform group-hover:translate-x-1 transition-transform"></i>
                                     </a>
                                 </div>
