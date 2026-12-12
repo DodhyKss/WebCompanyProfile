@@ -7,6 +7,56 @@
 <a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
 </p>
 
+## Menjalankan dengan Docker Compose
+
+Dari direktori proyek, jalankan:
+
+```bash
+docker compose up -d --build --wait --wait-timeout 180
+```
+
+Buka [http://localhost:8000](http://localhost:8000). Setelah image dibangun,
+gunakan `docker compose up -d` untuk menjalankannya kembali. Tambahkan `--build`
+setelah mengubah kode atau konfigurasi image.
+
+Compose memakai layanan MySQL `mysql:3306` dan volume persisten `mysql_data`.
+Konfigurasi `DB_*` di `.env` untuk menjalankan Laravel di host atau hosting tidak
+dipakai oleh container. Untuk mengatur database Docker, gunakan
+`DOCKER_DB_DATABASE`, `DOCKER_DB_USERNAME`, `DOCKER_DB_PASSWORD`, dan
+`DOCKER_DB_ROOT_PASSWORD` (contoh ada di `.env.example`). Pada volume yang sudah
+berisi data, gunakan kredensial yang sama dengan saat database dibuat; mengubah
+variabel tersebut tidak mengubah akun MySQL yang sudah ada.
+
+Startup menunggu koneksi database, menjalankan migrasi, lalu membuka web server.
+Jika database tidak dapat diakses dalam 120 detik atau migrasi gagal, startup
+berhenti dan error muncul pada log. Migrasi profil Lontara mengisi konten baru dan
+menonaktifkan contoh konten lama yang dikenali, tanpa menghapus akun atau pesan
+kontak. Seeder tidak dijalankan otomatis saat startup.
+
+Konten profil dikelola melalui [admin](http://localhost:8000/admin):
+
+- **Teks Halaman Profil**: judul bagian, pengantar, tombol, langkah kerja, dan teks footer.
+- **Beranda**: judul utama, deskripsi, tombol utama, urutan, dan status tampil.
+- **Tentang Kami**: judul pengantar dan deskripsi perusahaan yang aktif.
+- **Layanan / Produk**: nama, deskripsi, ikon layanan, gambar produk, tautan, urutan, dan status tampil.
+- **Struktur Organisasi**: nama, jabatan CEO/CTO/COO/CFO, deskripsi tugas, dan status tampil. Jabatan dan nama tampil rata tengah tanpa foto.
+- **Navigasi / Footer**: menu dan kolom footer, termasuk perubahan pada kolom yang sudah ada. Daftar produk di footer mengikuti produk aktif.
+- **Informasi Kontak / Media Sosial**: kontak dan tautan perusahaan.
+- **Pengaturan Website**: identitas, logo, favicon, warna, judul/deskripsi pencarian, WhatsApp, dan tombol navigasi.
+- **Pesan Masuk**: pesan yang dikirim melalui formulir konsultasi.
+
+Nilai awal profil berada di `config/company.php`. Teks bagian memakai nilai awal
+`config/profile.php` sampai diubah melalui admin. Menyimpan satu bagian tidak
+mengubah bagian lainnya. Upload gambar produk dan logo disimpan di
+`storage/app/public` sehingga tetap tersedia saat container dibuat ulang.
+
+Untuk memeriksa status dan error:
+
+```bash
+docker compose ps
+docker compose logs --tail=100 app mysql
+```
+
 ## About Laravel
 
 Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:

@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="480" viewBox="0 0 640 480" fill="none">
+  <title>Avatar profil sementara</title>
+  <circle cx="320" cy="231" r="175" fill="#E0E6D7"/>
+  <circle cx="320" cy="231" r="149" stroke="#C5CFBB"/>
+  <circle cx="320" cy="195" r="67" fill="#879A7E"/>
+  <path d="M176 394c0-78 64-131 144-131s144 53 144 131v29H176v-29Z" fill="#637B5C"/>
+  <path d="m280 270 40 46 40-46" fill="#D8E2CC"/>
+  <path d="m251 304-26 117m164-117 26 117" stroke="#A4B69A" stroke-width="2"/>
+  <path d="M122 113h19m-9.5-9.5v19M499 363h19m-9.5-9.5v19" stroke="#A4B297" stroke-width="2"/>
+</svg>

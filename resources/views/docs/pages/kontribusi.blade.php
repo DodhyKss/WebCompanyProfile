@@ -56,5 +56,5 @@ git push -u origin feature/fitur-baru</code></pre>
 </ul>
 
 <blockquote>
-    Pertanyaan implementasi juga dapat dikonsultasikan ke tim MediTech melalui layanan support dan implementasi.
+    Pertanyaan implementasi juga dapat dikonsultasikan ke tim {{ $settings['company_name'] ?? config('company.name') }} melalui layanan support dan implementasi.
 </blockquote>

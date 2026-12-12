@@ -1,6 +1,6 @@
 <h1>Tentang NusaMedika</h1>
 <p>
-    <strong>NusaMedika</strong> adalah aplikasi <strong>Sistem Informasi Manajemen Rumah Sakit (SIMRS)</strong> berbasis web untuk mendukung pelayanan rumah sakit di Indonesia. Aplikasi ini dikembangkan secara <em>open source</em> oleh <strong>MediTech</strong> dan tersedia di GitHub.
+    <strong>NusaMedika</strong> adalah aplikasi <strong>Sistem Informasi Manajemen Rumah Sakit (SIMRS)</strong> berbasis web untuk mendukung pelayanan rumah sakit di Indonesia. Aplikasi ini dikembangkan secara <em>open source</em> oleh <strong>{{ $settings['company_name'] ?? config('company.name') }}</strong> dan tersedia di GitHub.
 </p>
 <p>
     NusaMedika mencakup manajemen pasien, pendaftaran rawat jalan / rawat inap / IGD, <strong>EMR (Electronic Medical Record)</strong> yang dinamis, serta master data (bagian, pegawai, user, wilayah, kelas, jadwal dokter, ICD, dan lain-lain).

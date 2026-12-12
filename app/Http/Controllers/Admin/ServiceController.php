@@ -20,15 +20,16 @@ class ServiceController extends Controller
             'title' => 'required|string|max:255',
             'description' => 'required|string',
             'icon' => 'nullable|string|max:255',
+            'order' => 'nullable|integer|min:0|max:9999',
             'is_active' => 'boolean',
         ]);
 
-        $validated['order'] = Service::max('order') + 1;
+        $validated['order'] = $validated['order'] ?? Service::max('order') + 1;
         $validated['is_active'] = $request->boolean('is_active', true);
-        $validated['icon'] = $validated['icon'] ?? 'fas fa-cog';
+        $validated['icon'] = $validated['icon'] ?? 'code';
         Service::create($validated);
 
-        return back()->with('success', 'Service created!');
+        return back()->with('success', 'Layanan berhasil ditambahkan.');
     }
 
     public function update(Request $request, Service $service)
@@ -37,13 +38,15 @@ class ServiceController extends Controller
             'title' => 'required|string|max:255',
             'description' => 'required|string',
             'icon' => 'nullable|string|max:255',
+            'order' => 'nullable|integer|min:0|max:9999',
             'is_active' => 'boolean',
         ]);
 
-        $validated['is_active'] = $request->boolean('is_active', true);
+        $validated['is_active'] = $request->boolean('is_active', $service->is_active);
+        if (($validated['order'] ?? null) === null) unset($validated['order']);
         $service->update($validated);
 
-        return back()->with('success', 'Service updated!');
+        return back()->with('success', 'Layanan berhasil diperbarui.');
     }
 
     public function destroy(Service $service)

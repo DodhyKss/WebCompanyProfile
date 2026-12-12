@@ -41,13 +41,13 @@
 
 <h2>Integrasi Eksternal</h2>
 <p>
-    Integrasi penuh verso aplikasi BPJS (VClaim / INA-CBG) dapat diaktifkan melalui layanan <strong>enterprise / SaaS MediTech</strong>. Pada inti open source, NusaMedika menyediakan struktur data yang dibutuhkan; kredensial dan mekanisme pengiriman klaim dikelola pada modul berbayar.
+    Integrasi penuh verso aplikasi BPJS (VClaim / INA-CBG) dapat diaktifkan melalui layanan <strong>enterprise / SaaS {{ $settings['company_name'] ?? config('company.name') }}</strong>. Pada inti open source, NusaMedika menyediakan struktur data yang dibutuhkan; kredensial dan mekanisme pengiriman klaim dikelola pada modul berbayar.
 </p>
 <ul>
-    <li>Konfigurasi sandbox dan pengurusan kredensial didampingi tim MediTech.</li>
+    <li>Konfigurasi sandbox dan pengurusan kredensial didampingi tim {{ $settings['company_name'] ?? config('company.name') }}.</li>
     <li>Uji pada environment sandbox sebelum produksi.</li>
 </ul>
 
 <blockquote>
-    Untuk kebutuhan klaim INA-CBG otomatis, hubungi MediTech melalui layanan implementasi &amp; maintenance SIMRS.
+    Untuk kebutuhan klaim INA-CBG otomatis, hubungi {{ $settings['company_name'] ?? config('company.name') }} melalui layanan implementasi &amp; maintenance SIMRS.
 </blockquote>

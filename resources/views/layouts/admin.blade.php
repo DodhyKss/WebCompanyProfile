@@ -1,175 +1,73 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="id">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Admin Dashboard - {{ $settings['company_name'] ?? 'Company Profile' }}</title>
-    
-    <!-- Fonts -->
-    <link rel="preconnect" href="https://fonts.bunny.net">
-    <link href="https://fonts.bunny.net/css?family=instrument-sans:400,500,600,700&display=swap" rel="stylesheet" />
-    
-    <!-- FontAwesome -->
+    <title>@yield('title', 'Admin') — {{ config('company.name') }}</title>
+    @fonts('instrument-sans')
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-
-    <!-- Tailwind / Vite -->
     @vite(['resources/css/app.css', 'resources/js/app.js'])
-    
-    <style>
-        body { font-family: 'Instrument Sans', sans-serif; }
-    </style>
 </head>
-<body class="bg-gray-100 text-gray-800">
-
-    <div class="flex h-screen overflow-hidden">
-        
-        <!-- Sidebar -->
-        <aside class="w-64 bg-gray-900 text-white flex flex-col h-full shrink-0 transition-all duration-300 overflow-y-auto hidden md:flex">
-            <div class="p-6 border-b border-gray-800 flex items-center justify-center">
-                <span class="text-xl font-bold tracking-wider">ADMIN PANEL</span>
-            </div>
-            
-            <nav class="flex-1 px-4 py-6 space-y-1">
-                <a href="{{ route('admin.dashboard') }}" class="flex items-center px-4 py-3 rounded-lg hover:bg-gray-800 {{ request()->routeIs('admin.dashboard') ? 'bg-blue-600 hover:bg-blue-700' : '' }}">
-                    <i class="fas fa-tachometer-alt w-6"></i>
-                    <span>Dashboard</span>
-                </a>
-                
-                <div class="pt-4 pb-2">
-                    <p class="px-4 text-xs font-semibold text-gray-400 uppercase tracking-wider">Content</p>
-                </div>
-                
-                <a href="{{ route('admin.packages.index') }}" class="flex items-center px-4 py-2.5 rounded-lg hover:bg-gray-800 {{ request()->routeIs('admin.packages.*') ? 'bg-gray-800 text-blue-400' : '' }}">
-                    <i class="fas fa-box w-6"></i> <span>Packages</span>
-                </a>
-                
-                <a href="{{ route('admin.hero.index') }}" class="flex items-center px-4 py-2.5 rounded-lg hover:bg-gray-800 {{ request()->routeIs('admin.hero.*') ? 'bg-gray-800 text-blue-400' : '' }}">
-                    <i class="fas fa-images w-6"></i> <span>Hero Slider</span>
-                </a>
-                <a href="{{ route('admin.about.index') }}" class="flex items-center px-4 py-2.5 rounded-lg hover:bg-gray-800 {{ request()->routeIs('admin.about.*') ? 'bg-gray-800 text-blue-400' : '' }}">
-                    <i class="fas fa-info-circle w-6"></i> <span>About Section</span>
-                </a>
-                <a href="{{ route('admin.services.index') }}" class="flex items-center px-4 py-2.5 rounded-lg hover:bg-gray-800 {{ request()->routeIs('admin.services.*') ? 'bg-gray-800 text-blue-400' : '' }}">
-                    <i class="fas fa-cog w-6"></i> <span>Services</span>
-                </a>
-                <a href="{{ route('admin.portfolio.index') }}" class="flex items-center px-4 py-2.5 rounded-lg hover:bg-gray-800 {{ request()->routeIs('admin.portfolio.*') ? 'bg-gray-800 text-blue-400' : '' }}">
-                    <i class="fas fa-briefcase w-6"></i> <span>Portfolio</span>
-                </a>
-                <a href="{{ route('admin.team.index') }}" class="flex items-center px-4 py-2.5 rounded-lg hover:bg-gray-800 {{ request()->routeIs('admin.team.*') ? 'bg-gray-800 text-blue-400' : '' }}">
-                    <i class="fas fa-users w-6"></i> <span>Team</span>
-                </a>
-                <a href="{{ route('admin.gallery.index') }}" class="flex items-center px-4 py-2.5 rounded-lg hover:bg-gray-800 {{ request()->routeIs('admin.gallery.*') ? 'bg-gray-800 text-blue-400' : '' }}">
-                    <i class="fas fa-image w-6"></i> <span>Gallery</span>
-                </a>
-                <a href="{{ route('admin.videos.index') }}" class="flex items-center px-4 py-2.5 rounded-lg hover:bg-gray-800 {{ request()->routeIs('admin.videos.*') ? 'bg-gray-800 text-blue-400' : '' }}">
-                    <i class="fab fa-youtube w-6"></i> <span>Videos</span>
-                </a>
-                <a href="{{ route('admin.testimonials.index') }}" class="flex items-center px-4 py-2.5 rounded-lg hover:bg-gray-800 {{ request()->routeIs('admin.testimonials.*') ? 'bg-gray-800 text-blue-400' : '' }}">
-                    <i class="fas fa-comment-dots w-6"></i> <span>Testimonials</span>
-                </a>
-                <a href="{{ route('admin.articles.index') }}" class="flex items-center px-4 py-2.5 rounded-lg hover:bg-gray-800 {{ request()->routeIs('admin.articles.*') ? 'bg-gray-800 text-blue-400' : '' }}">
-                    <i class="fas fa-newspaper w-6"></i> <span>Articles</span>
-                </a>
-                <a href="{{ route('admin.partners.index') }}" class="flex items-center px-4 py-2.5 rounded-lg hover:bg-gray-800 {{ request()->routeIs('admin.partners.*') ? 'bg-gray-800 text-blue-400' : '' }}">
-                    <i class="fas fa-handshake w-6"></i> <span>Partners (Mitra)</span>
-                </a>
-                
-                <div class="pt-4 pb-2">
-                    <p class="px-4 text-xs font-semibold text-gray-400 uppercase tracking-wider">Site Structure</p>
-                </div>
-                
-                <a href="{{ route('admin.navbar.index') }}" class="flex items-center px-4 py-2.5 rounded-lg hover:bg-gray-800 {{ request()->routeIs('admin.navbar.*') ? 'bg-gray-800 text-blue-400' : '' }}">
-                    <i class="fas fa-bars w-6"></i> <span>Navigation</span>
-                </a>
-                <a href="{{ route('admin.footer.index') }}" class="flex items-center px-4 py-2.5 rounded-lg hover:bg-gray-800 {{ request()->routeIs('admin.footer.*') ? 'bg-gray-800 text-blue-400' : '' }}">
-                    <i class="fas fa-shoe-prints w-6"></i> <span>Footer</span>
-                </a>
-                <a href="{{ route('admin.contact-info.index') }}" class="flex items-center px-4 py-2.5 rounded-lg hover:bg-gray-800 {{ request()->routeIs('admin.contact-info.*') ? 'bg-gray-800 text-blue-400' : '' }}">
-                    <i class="fas fa-address-book w-6"></i> <span>Contact Info</span>
-                </a>
-                <a href="{{ route('admin.social-links.index') }}" class="flex items-center px-4 py-2.5 rounded-lg hover:bg-gray-800 {{ request()->routeIs('admin.social-links.*') ? 'bg-gray-800 text-blue-400' : '' }}">
-                    <i class="fas fa-share-alt w-6"></i> <span>Social Links</span>
-                </a>
-                
-                <div class="pt-4 pb-2">
-                    <p class="px-4 text-xs font-semibold text-gray-400 uppercase tracking-wider">System</p>
-                </div>
-                
-                <a href="{{ route('admin.submissions.index') }}" class="flex items-center px-4 py-2.5 rounded-lg hover:bg-gray-800 {{ request()->routeIs('admin.submissions.*') ? 'bg-gray-800 text-blue-400' : '' }}">
-                    <i class="fas fa-envelope w-6"></i> <span>Submissions</span>
-                </a>
-                <a href="{{ route('admin.settings.index') }}" class="flex items-center px-4 py-2.5 rounded-lg hover:bg-gray-800 {{ request()->routeIs('admin.settings.*') ? 'bg-gray-800 text-blue-400' : '' }}">
-                    <i class="fas fa-cogs w-6"></i> <span>Settings</span>
-                </a>
-            </nav>
-            
-            <div class="p-4 border-t border-gray-800">
-                <form action="{{ route('logout') }}" method="POST">
-                    @csrf
-                    <button type="submit" class="w-full flex items-center px-4 py-2.5 text-red-400 rounded-lg hover:bg-gray-800 transition-colors">
-                        <i class="fas fa-sign-out-alt w-6"></i> <span>Logout</span>
-                    </button>
-                </form>
-            </div>
-        </aside>
-
-        <!-- Main Content -->
-        <div class="flex-1 flex flex-col h-screen overflow-hidden">
-            <!-- Topbar -->
-            <header class="bg-white shadow-sm border-b border-gray-200 z-10 flex-shrink-0">
-                <div class="flex items-center justify-between px-6 py-4">
-                    <div class="flex items-center">
-                        <button class="md:hidden text-gray-500 hover:text-gray-700 focus:outline-none">
-                            <i class="fas fa-bars text-xl"></i>
-                        </button>
-                        <h1 class="text-xl font-semibold text-gray-800 ml-4 md:ml-0">
-                            @yield('title', 'Dashboard')
-                        </h1>
-                    </div>
-                    <div class="flex items-center space-x-4">
-                        <a href="{{ route('home') }}" target="_blank" class="text-sm text-blue-600 hover:text-blue-800 flex items-center bg-blue-50 px-3 py-1.5 rounded-full transition-colors">
-                            <i class="fas fa-external-link-alt mr-2"></i> View Site
-                        </a>
-                        <div class="flex items-center space-x-2">
-                            <div class="w-8 h-8 rounded-full bg-gray-200 flex items-center justify-center text-gray-600 font-bold">
-                                {{ substr(auth()->user()->name, 0, 1) }}
-                            </div>
-                            <span class="text-sm font-medium hidden sm:block">{{ auth()->user()->name }}</span>
-                        </div>
-                    </div>
-                </div>
-            </header>
-
-            <!-- Main Scrollable Area -->
-            <main class="flex-1 overflow-x-hidden overflow-y-auto bg-gray-50 p-6">
-                @if(session('success'))
-                    <div class="mb-6 p-4 bg-green-100 border-l-4 border-green-500 text-green-700 shadow-sm rounded-r-lg">
-                        <div class="flex items-center">
-                            <i class="fas fa-check-circle mr-3"></i>
-                            <p>{{ session('success') }}</p>
-                        </div>
-                    </div>
-                @endif
-
-                @if($errors->any())
-                    <div class="mb-6 p-4 bg-red-100 border-l-4 border-red-500 text-red-700 shadow-sm rounded-r-lg">
-                        <div class="flex items-center mb-2">
-                            <i class="fas fa-exclamation-circle mr-3"></i>
-                            <p class="font-bold">Please fix the following errors:</p>
-                        </div>
-                        <ul class="list-disc list-inside ml-6">
-                            @foreach($errors->all() as $error)
-                                <li>{{ $error }}</li>
-                            @endforeach
-                        </ul>
-                    </div>
-                @endif
-
-                @yield('content')
-            </main>
+<body class="bg-gray-50 text-gray-800">
+@php
+    $menus = [
+        'Konten Profil' => [
+            'dashboard' => 'Dashboard', 'profile' => 'Teks Halaman Profil', 'hero' => 'Beranda',
+            'about' => 'Tentang Kami', 'services' => 'Layanan', 'portfolio' => 'Produk',
+            'team' => 'Struktur Organisasi', 'articles' => 'Artikel',
+        ],
+        'Website' => [
+            'navbar' => 'Navigasi', 'footer' => 'Footer', 'contact-info' => 'Informasi Kontak',
+            'social-links' => 'Media Sosial', 'submissions' => 'Pesan Masuk', 'settings' => 'Pengaturan Website',
+        ],
+    ];
+@endphp
+<div class="flex h-screen overflow-hidden">
+    <button id="admin-sidebar-overlay" hidden aria-label="Tutup menu admin" class="fixed inset-0 z-40 bg-black/50 md:hidden"></button>
+    <aside id="admin-sidebar" class="fixed inset-y-0 left-0 z-50 flex w-64 -translate-x-full flex-col overflow-y-auto bg-gray-900 text-white transition-transform md:static md:translate-x-0 md:shrink-0">
+        <div class="flex items-center justify-between border-b border-gray-800 p-6">
+            <span class="text-lg font-semibold">Admin Profil</span>
+            <button type="button" data-admin-menu-close aria-label="Tutup menu admin" class="rounded px-2 py-1 md:hidden">×</button>
         </div>
+        <nav aria-label="Menu admin" class="flex-1 space-y-5 px-4 py-5">
+            @foreach($menus as $group => $items)
+                <div>
+                    <h2 class="mb-2 px-3 text-xs font-semibold uppercase tracking-wider text-gray-400">{{ $group }}</h2>
+                    @foreach($items as $key => $label)
+                        @php $route = $key === 'dashboard' ? 'admin.dashboard' : 'admin.'.$key.'.index'; @endphp
+                        <a href="{{ route($route) }}" @class(['block rounded-lg px-3 py-2.5 text-sm hover:bg-gray-800', 'bg-blue-600 text-white' => request()->routeIs('admin.'.$key, 'admin.'.$key.'.*')]) @if(request()->routeIs('admin.'.$key, 'admin.'.$key.'.*')) aria-current="page" @endif>{{ $label }}</a>
+                    @endforeach
+                </div>
+            @endforeach
+        </nav>
+        <form action="{{ route('logout') }}" method="POST" class="border-t border-gray-800 p-4">
+            @csrf
+            <button type="submit" class="w-full rounded-lg px-3 py-2 text-left text-sm text-red-300 hover:bg-gray-800">Keluar</button>
+        </form>
+    </aside>
+    <div class="flex min-w-0 flex-1 flex-col">
+        <header class="flex items-center justify-between gap-4 border-b border-gray-200 bg-white px-4 py-4 md:px-6">
+            <div class="flex min-w-0 items-center gap-3">
+                <button id="admin-menu-toggle" type="button" aria-controls="admin-sidebar" aria-expanded="false" aria-label="Buka menu admin" class="rounded border border-gray-200 px-3 py-2 md:hidden">☰</button>
+                <h1 class="text-lg font-semibold md:text-xl">@yield('title', 'Dashboard')</h1>
+            </div>
+            <div class="flex shrink-0 items-center gap-4">
+                <a href="{{ route('home') }}" target="_blank" rel="noopener" class="rounded-lg bg-blue-50 px-3 py-2 text-sm text-blue-700">Lihat Website ↗</a>
+                <span class="hidden text-sm sm:block">{{ auth()->user()->name }}</span>
+            </div>
+        </header>
+        <main class="flex-1 overflow-y-auto p-4 md:p-6">
+            @if(session('success'))<div role="status" class="mb-6 rounded-lg border border-green-200 bg-green-50 p-4 text-sm text-green-800">{{ session('success') }}</div>@endif
+            @if($errors->any())
+                <div role="alert" class="mb-6 rounded-lg border border-red-200 bg-red-50 p-4 text-sm text-red-700">
+                    <p class="mb-2 font-semibold">Perubahan belum tersimpan. Periksa kembali data berikut:</p>
+                    <ul class="list-disc pl-5">@foreach($errors->all() as $error)<li>{{ $error }}</li>@endforeach</ul>
+                </div>
+            @endif
+            @yield('content')
+        </main>
     </div>
-
-    @yield('scripts')
+</div>
+@yield('scripts')
 </body>
 </html>

@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Models\ContactInfo;
 use App\Models\FooterSection;
 use App\Models\NavbarItem;
+use App\Models\PortfolioItem;
 use App\Models\SiteSetting;
 use App\Models\SocialLink;
 use Illuminate\Http\Request;
@@ -19,6 +20,7 @@ class DocsController extends Controller
             'socialLinks' => SocialLink::active()->orderBy('order')->get(),
             'footerSections' => FooterSection::active()->orderBy('order')->get(),
             'contactInfo' => ContactInfo::all()->pluck('value', 'key'),
+            'portfolioItems' => PortfolioItem::active()->orderBy('order')->get(),
         ];
     }
 

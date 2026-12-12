@@ -2,6 +2,8 @@
 
 namespace App\Providers;
 
+use App\Support\ProfileContent;
+use Illuminate\Support\Facades\View;
 use Illuminate\Support\ServiceProvider;
 
 class AppServiceProvider extends ServiceProvider
@@ -19,6 +21,9 @@ class AppServiceProvider extends ServiceProvider
      */
     public function boot(): void
     {
-        //
+        View::composer(['pages.home', 'components.contact', 'components.footer', 'components.solution-visual'], function ($view): void {
+            $settings = $view->getData()['settings'] ?? [];
+            $view->with('profileText', static fn (string $key): string => ProfileContent::text($settings, $key));
+        });
     }
 }

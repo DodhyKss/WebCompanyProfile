@@ -48,6 +48,8 @@ RUN chown -R www-data:www-data storage bootstrap/cache
 
 EXPOSE 8000
 
+COPY docker/php/uploads.ini /usr/local/etc/php/conf.d/uploads.ini
+
 COPY docker-entrypoint.sh /usr/local/bin/docker-entrypoint
 RUN chmod +x /usr/local/bin/docker-entrypoint
 

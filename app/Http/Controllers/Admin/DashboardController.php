@@ -16,10 +16,9 @@ class DashboardController extends Controller
     public function index()
     {
         $stats = [
-            'services' => Service::count(),
-            'portfolio' => PortfolioItem::count(),
-            'team' => TeamMember::count(),
-            'testimonials' => Testimonial::count(),
+            'services' => Service::active()->count(),
+            'portfolio' => PortfolioItem::active()->count(),
+            'team' => TeamMember::active()->count(),
             'articles' => Article::count(),
             'hero_slides' => HeroSlide::count(),
             'unread_messages' => ContactSubmission::unread()->count(),

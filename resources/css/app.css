@@ -1,4 +1,6 @@
 @import "tailwindcss";
+@import "./company.css";
+@import "./company-components.css";
 @plugin "@tailwindcss/typography";
 @plugin "@tailwindcss/aspect-ratio";
 

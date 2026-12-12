@@ -65,5 +65,5 @@
 </ul>
 
 <blockquote>
-    NusaMedika memakai PostgreSQL sebagai satu-satunya driver database. Perencanaan kapasitas server (HA cluster, backup, DR) dapat didiskusikan dengan tim MediTech.
+    NusaMedika memakai PostgreSQL sebagai satu-satunya driver database. Perencanaan kapasitas server (HA cluster, backup, DR) dapat didiskusikan dengan tim {{ $settings['company_name'] ?? config('company.name') }}.
 </blockquote>

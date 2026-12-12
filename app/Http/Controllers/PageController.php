@@ -19,20 +19,26 @@ use App\Models\Gallery;
 use App\Models\Video;
 use App\Models\Package;
 use App\Models\Partner;
+use App\Support\ProfileContent;
 use Illuminate\Http\Request;
 
 class PageController extends Controller
 {
     public function home()
     {
+        $products = PortfolioItem::active()->orderBy('order')->get();
+        $leadership = TeamMember::active()->orderBy('order')->get();
+
         $data = [
             'settings' => SiteSetting::all()->pluck('value', 'key'),
-            'navbarItems' => NavbarItem::active()->topLevel()->orderBy('order')->with('children')->get(),
+            'navbarItems' => NavbarItem::active()->topLevel()->orderBy('order')->with(['children' => fn ($query) => $query->active()])->get(),
             'heroSlides' => HeroSlide::active()->orderBy('order')->get(),
             'about' => AboutSection::active()->first(),
             'services' => Service::active()->orderBy('order')->get(),
-            'portfolioItems' => PortfolioItem::active()->orderBy('order')->get(),
-            'teamMembers' => TeamMember::active()->orderBy('order')->get(),
+            'portfolioItems' => $products,
+            'products' => $products,
+            'teamMembers' => $leadership,
+            'leadership' => $leadership,
             'testimonials' => Testimonial::active()->orderBy('order')->get(),
             'packages' => Package::active()->orderBy('order')->get(),
             'partners' => Partner::active()->orderBy('order')->get(),
@@ -58,9 +64,10 @@ class PageController extends Controller
 
         return view('pages.article-detail', [
             'article' => $article,
+            'portfolioItems' => PortfolioItem::active()->orderBy('order')->get(),
             'relatedArticles' => $relatedArticles,
             'settings' => SiteSetting::all()->pluck('value', 'key'),
-            'navbarItems' => NavbarItem::active()->topLevel()->orderBy('order')->with('children')->get(),
+            'navbarItems' => NavbarItem::active()->topLevel()->orderBy('order')->with(['children' => fn ($query) => $query->active()])->get(),
             'socialLinks' => SocialLink::active()->orderBy('order')->get(),
             'footerSections' => FooterSection::active()->orderBy('order')->get(),
             'contactInfo' => ContactInfo::all()->pluck('value', 'key'),
@@ -74,11 +81,23 @@ class PageController extends Controller
             'email' => 'required|email|max:255',
             'phone' => 'nullable|string|max:50',
             'subject' => 'nullable|string|max:255',
-            'message' => 'required|string',
+            'message' => 'required|string|max:10000',
+        ], [
+            'required' => ':attribute wajib diisi.',
+            'email.email' => 'Masukkan alamat email yang valid.',
+            'string' => ':attribute harus berupa teks.',
+            'max.string' => ':attribute maksimal :max karakter.',
+        ], [
+            'name' => 'Nama',
+            'email' => 'Email',
+            'phone' => 'Nomor telepon',
+            'subject' => 'Topik',
+            'message' => 'Pesan',
         ]);
 
         ContactSubmission::create($validated);
 
-        return back()->with('success', 'Thank you! Your message has been sent successfully.');
+        return redirect(route('home').'#contact')
+            ->with('success', ProfileContent::text(SiteSetting::all()->pluck('value', 'key'), 'contact_success'));
     }
 }

@@ -1,13 +1,13 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="id">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Admin Login</title>
+    <title>Masuk Admin | {{ config('company.name') }}</title>
     
     <!-- Fonts -->
-    <link rel="preconnect" href="https://fonts.bunny.net">
-    <link href="https://fonts.bunny.net/css?family=instrument-sans:400,500,600,700&display=swap" rel="stylesheet" />
+    @fonts('instrument-sans')
+    <link rel="icon" type="image/svg+xml" href="{{ asset('lontara-mark.svg') }}">
     
     <!-- FontAwesome -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
@@ -27,8 +27,8 @@
                 <div class="w-16 h-16 bg-blue-600 rounded-full flex items-center justify-center text-2xl mx-auto mb-4 shadow-lg">
                     <i class="fas fa-lock"></i>
                 </div>
-                <h1 class="text-2xl font-bold tracking-wider">ADMIN PANEL</h1>
-                <p class="text-gray-400 mt-2 text-sm">Sign in to manage your website</p>
+                <h1 class="text-2xl font-bold tracking-wider">LONTARA ADMIN</h1>
+                <p class="text-gray-400 mt-2 text-sm">Masuk untuk mengelola profil perusahaan</p>
             </div>
             
             <div class="p-8">
@@ -80,7 +80,7 @@
             </div>
             
             <div class="bg-gray-50 border-t border-gray-100 p-4 text-center text-xs text-gray-500">
-                &copy; {{ date('Y') }} Company Profile System. All rights reserved.
+                &copy; {{ date('Y') }} {{ config('company.name') }}.
             </div>
         </div>
         

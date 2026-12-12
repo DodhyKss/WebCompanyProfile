@@ -8,6 +8,7 @@ storage/logs/*.log
 storage/framework/cache/*
 storage/framework/sessions/*
 storage/framework/views/*
+storage/framework/testing
 storage/app/prod
 public/build
 public/hot

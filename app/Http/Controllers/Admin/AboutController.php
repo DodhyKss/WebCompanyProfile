@@ -8,42 +8,31 @@ use Illuminate\Http\Request;
 
 class AboutController extends Controller
 {
+    private function profileSection(): ?AboutSection
+    {
+        return AboutSection::active()->first()
+            ?? AboutSection::where('title', config('company.about.title'))->first();
+    }
+
     public function index()
     {
-        $about = AboutSection::first();
-        return view('admin.about.index', compact('about'));
+        return view('admin.about.index', ['about' => $this->profileSection()]);
     }
 
     public function update(Request $request)
     {
         $validated = $request->validate([
             'title' => 'required|string|max:255',
-            'subtitle' => 'nullable|string|max:255',
-            'description' => 'required|string',
-            'image' => 'nullable|image|max:5120',
-            'stats' => 'nullable|array',
-            'stats.*.label' => 'required|string',
-            'stats.*.value' => 'required|string',
+            'description' => 'required|string|max:20000',
         ]);
 
-        if ($request->hasFile('image')) {
-            $about = AboutSection::first();
-            if ($about && $about->image && file_exists(public_path($about->image))) {
-                @unlink(public_path($about->image));
-            }
-            $file = $request->file('image');
-            $filename = time() . '_' . $file->getClientOriginalName();
-            $file->move(public_path('uploads/about'), $filename);
-            $validated['image'] = '/uploads/about/' . $filename;
-        }
-
-        $about = AboutSection::first();
+        $about = $this->profileSection();
         if ($about) {
             $about->update($validated);
         } else {
-            AboutSection::create($validated);
+            AboutSection::create($validated + ['is_active' => true]);
         }
 
-        return back()->with('success', 'About section updated!');
+        return back()->with('success', 'Profil perusahaan berhasil diperbarui.');
     }
 }

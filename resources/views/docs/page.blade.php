@@ -67,7 +67,7 @@
 
                     <div class="bg-gradient-to-br from-primary to-secondary text-white rounded-2xl p-6 shadow-lg">
                         <h5 class="font-bold mb-2">Butuh bantuan?</h5>
-                        <p class="text-sm text-white/80 mb-4">Tim MediTech dan komunitas open source siap membantu Anda memahami dan mengimplementasikan NusaMedika.</p>
+                        <p class="text-sm text-white/80 mb-4">Tim {{ $settings['company_name'] ?? config('company.name') }} dan komunitas open source siap membantu Anda memahami dan mengimplementasikan NusaMedika.</p>
                         <a href="{{ route('home') }}#contact" class="inline-flex items-center gap-2 bg-white text-primary text-sm font-semibold px-4 py-2 rounded-full hover:bg-gray-100 transition-colors">
                             <i class="fas fa-headset"></i> Konsultasi
                         </a>

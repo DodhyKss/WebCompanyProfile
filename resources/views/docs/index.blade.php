@@ -31,7 +31,7 @@
                 Sistem Informasi Manajemen Rumah Sakit (SIMRS) open source untuk rumah sakit Indonesia.
             </p>
             <p class="text-lg text-gray-500">
-                Dikembangkan oleh <span class="font-semibold text-gray-700">MediTech</span> — pelajari arsitektur, cara instalasi, dan penggunaan EMR NusaMedika di fasilitas kesehatan Anda.
+                Dikembangkan oleh <span class="font-semibold text-gray-700">{{ $settings['company_name'] ?? config('company.name') }}</span> — pelajari arsitektur, cara instalasi, dan penggunaan EMR NusaMedika di fasilitas kesehatan Anda.
             </p>
 
             <div class="flex flex-wrap justify-center gap-4 mt-8">
@@ -83,7 +83,7 @@
         </p>
         <div class="flex flex-wrap justify-center gap-4">
             <a href="{{ route('home') }}#contact" class="inline-flex items-center gap-2 bg-primary text-white px-6 py-3 rounded-full font-semibold hover:bg-primary-dark transition-colors">
-                <i class="fas fa-headset"></i> Hubungi MediTech
+                <i class="fas fa-headset"></i> Hubungi {{ $settings['company_name'] ?? config('company.name') }}
             </a>
             <a href="{{ route('docs.show', 'kontribusi') }}" class="inline-flex items-center gap-2 border border-gray-300 text-gray-700 px-6 py-3 rounded-full font-semibold hover:border-primary hover:text-primary transition-colors">
                 <i class="fas fa-code-branch"></i> Ikut Berkontribusi

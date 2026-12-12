@@ -14,7 +14,7 @@
 </ul>
 
 <h2>Komersial & Dukungan</h2>
-<p>Layanan berikut adalah <strong>berbayar</strong> dari MediTech:</p>
+<p>Layanan berikut adalah <strong>berbayar</strong> dari {{ $settings['company_name'] ?? config('company.name') }}:</p>
 <ul>
     <li>Implementasi & migrasi data SIMRS.</li>
     <li>Maintenance SIMRS dan SLA dukungan.</li>
@@ -46,5 +46,5 @@
 </table>
 
 <blockquote>
-    NusaMedika dikembangkan oleh MediTech — kode bebas untuk semua, layanan profesional tersedia bagi yang membutuhkan.
+    NusaMedika dikembangkan oleh {{ $settings['company_name'] ?? config('company.name') }} — kode bebas untuk semua, layanan profesional tersedia bagi yang membutuhkan.
 </blockquote>
